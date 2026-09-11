@@ -68,3 +68,31 @@ def test_third_figure_refused() -> None:
         raise AssertionError("cap allowed 3")
     except FigureCapError:
         pass
+
+
+def test_bar_labels_are_city_names_and_do_not_overlap() -> None:
+    import json
+
+    from frzenso.config import CORE_STATIONS, LIVE_BARS_SUBTITLE
+    from frzenso.figure import bar_station_labels, draw_bars
+
+    if not LIVE.is_file():
+        return
+    fit = json.loads(LIVE.read_text(encoding="utf-8"))
+    order, labels = bar_station_labels(fit["holdout_cores"]["by_station"])
+    cities = [name for sid, name in CORE_STATIONS if sid in order]
+    assert labels == cities
+    assert labels == ["South Bend", "Fort Wayne", "Indianapolis", "Evansville"]
+    assert "INTL AP" not in " ".join(labels)
+    assert "S BEND" not in " ".join(labels)
+    fig = draw_bars(fit, title="Per-station holdout MAE", subtitle=LIVE_BARS_SUBTITLE)
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    for ax in fig.axes:
+        boxes = [t.get_window_extent(renderer=renderer) for t in ax.get_xticklabels()]
+        assert len(boxes) == 4
+        for left, right in zip(boxes, boxes[1:]):
+            assert not left.overlaps(right), (left, right)
+    import matplotlib.pyplot as plt
+
+    plt.close(fig)
