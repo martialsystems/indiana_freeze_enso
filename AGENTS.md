@@ -1,6 +1,6 @@
 # Agent notes: indiana_freeze_enso
 
-Public GitHub. MIT. Question: Does October plus ENSO beat the 1991-2020 median first/last 32 °F date at held-out Indiana GHCND cores?
+Public GitHub. MITNC-1.0. Question: Does October plus ENSO beat the 1991-2020 median first/last 32 °F date at held-out Indiana GHCND cores?
 
 New tree, not a restamp of last year vs median. Cite `28941fb`. Four cores only. Valparaiso is not in this tree. TMIN ≤ 32 °F. Prior-year October plus Niño 3.4. Same-year October is refused. Last year is a bar, not a Ridge feature.
 
